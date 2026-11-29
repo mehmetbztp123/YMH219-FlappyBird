@@ -5,30 +5,32 @@ namespace FlappyBird
 {
     public class Pipe
     {
-        private readonly int groundY;
+        public float X { get; set; }
+        public float GapY { get; set; }
+        public int Width { get; set; }
+        public int GapSize { get; set; }
+        public bool Passed { get; set; }
 
-        public float X { get; private set; }
-        public float GapY { get; private set; }      // Boşluğun üst kenarı
-        public int Width { get; } = 60;
-        public int GapSize { get; } = 150;
-        public bool Passed { get; set; }             // Skor bir kez sayılsın diye
+        private int groundY;
 
         public Pipe(float x, int groundY, Random rnd)
         {
             this.groundY = groundY;
+            Width = 60;
+            GapSize = 150;
             Reposition(x, rnd);
         }
 
-        public RectangleF TopRect => new RectangleF(X, 0, Width, GapY);
-        public RectangleF BottomRect => new RectangleF(X, GapY + GapSize, Width, groundY - (GapY + GapSize));
-        public bool IsOffScreen => X + Width < 0;
-
-        public void Update(float speed)
+        public void Move(float speed)
         {
-            X -= speed; // Sağdan sola hareket
+            X = X - speed;
         }
 
-        // Ekran dışına çıkan engeli sağa yeniden konumlandırır
+        public bool IsOffScreen()
+        {
+            return X + Width < 0;
+        }
+
         public void Reposition(float newX, Random rnd)
         {
             X = newX;
@@ -36,25 +38,34 @@ namespace FlappyBird
             Passed = false;
         }
 
-        public bool CollidesWith(RectangleF rect)
+        public RectangleF GetTopRect()
         {
-            return rect.IntersectsWith(TopRect) || rect.IntersectsWith(BottomRect);
+            return new RectangleF(X, 0, Width, GapY);
+        }
+
+        public RectangleF GetBottomRect()
+        {
+            float bottomY = GapY + GapSize;
+            return new RectangleF(X, bottomY, Width, groundY - bottomY);
+        }
+
+        public bool CollidesWith(RectangleF birdRect)
+        {
+            if (birdRect.IntersectsWith(GetTopRect()))
+            {
+                return true;
+            }
+            if (birdRect.IntersectsWith(GetBottomRect()))
+            {
+                return true;
+            }
+            return false;
         }
 
         public void Draw(Graphics g)
         {
-            DrawPart(g, TopRect, true);
-            DrawPart(g, BottomRect, false);
-        }
-
-        private static void DrawPart(Graphics g, RectangleF r, bool isTop)
-        {
-            g.FillRectangle(Brushes.ForestGreen, r);
-            g.DrawRectangle(Pens.DarkGreen, r.X, r.Y, r.Width, r.Height);
-
-            float capY = isTop ? r.Bottom - 20 : r.Y;   // Borunun ağız kısmı
-            g.FillRectangle(Brushes.LimeGreen, r.X - 4, capY, r.Width + 8, 20);
-            g.DrawRectangle(Pens.DarkGreen, r.X - 4, capY, r.Width + 8, 20);
+            g.FillRectangle(Brushes.Green, GetTopRect());
+            g.FillRectangle(Brushes.Green, GetBottomRect());
         }
     }
 }

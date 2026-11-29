@@ -2,8 +2,8 @@
 {
     public enum GameState
     {
-        Ready,      // Oyun başlamayı bekliyor
-        Playing,    // Oyun oynanıyor
-        GameOver    // Oyun bitti
+        Ready,
+        Playing,
+        GameOver
     }
 }
