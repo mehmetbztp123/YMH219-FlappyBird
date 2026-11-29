@@ -3,7 +3,7 @@
 Windows Forms ile geliştirilmiş, Flappy Bird benzeri basit bir masaüstü oyunu. Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevidir.
 
 ## Kullanılan Teknolojiler
-- C# / .NET 8
+- C# / .NET 10
 - Windows Forms
 - Çizim için Graphics (Paint olayı), oyun döngüsü için Timer
 - Harici NuGet paketi kullanılmamıştır.
@@ -11,7 +11,7 @@ Windows Forms ile geliştirilmiş, Flappy Bird benzeri basit bir masaüstü oyun
 ## Kurulum ve Çalıştırma
 1. Depoyu klonlayın:
    `git clone https://github.com/KULLANICI_ADIN/YMH219-FlappyBird.git`
-2. `FlappyBird.sln` dosyasını Visual Studio 2022 ile açın.
+2. `FlappyBird.sln` dosyasını Visual Studio 2026 ile açın.
 3. **F5** tuşuna basarak derleyip çalıştırın.
 
 ## Kontroller
